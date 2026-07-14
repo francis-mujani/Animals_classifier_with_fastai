@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+_test_solisa.db
+_gen.db
+_test_apply.db
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
