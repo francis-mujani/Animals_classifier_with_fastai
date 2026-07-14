@@ -1,0 +1,42 @@
+name: Solisa Mobile CI
+
+on:
+  push:
+    paths:
+      - "solisa/mobile/**"
+      - ".github/workflows/solisa-mobile-ci.yml"
+  pull_request:
+    paths:
+      - "solisa/mobile/**"
+      - ".github/workflows/solisa-mobile-ci.yml"
+
+defaults:
+  run:
+    working-directory: solisa/mobile
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      # Ce projet n'a pas encore les dossiers android/ios (générés localement
+      # via `flutter create --org com.solisa .`, voir mobile/README.md).
+      # `flutter create .` ici régénère le nécessaire pour que `analyze`
+      # et `test` fonctionnent en CI sans committer ces dossiers tant que
+      # leur configuration native n'est pas encore fixée.
+      - name: Ensure platform scaffolding exists
+        run: flutter create --project-name solisa_fatshi --org com.solisa .
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test

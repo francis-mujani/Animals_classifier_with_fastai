@@ -1,0 +1,36 @@
+name: Solisa Admin CI
+
+on:
+  push:
+    paths:
+      - "solisa/admin/**"
+      - ".github/workflows/solisa-admin-ci.yml"
+  pull_request:
+    paths:
+      - "solisa/admin/**"
+      - ".github/workflows/solisa-admin-ci.yml"
+
+defaults:
+  run:
+    working-directory: solisa/admin
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: solisa/admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build

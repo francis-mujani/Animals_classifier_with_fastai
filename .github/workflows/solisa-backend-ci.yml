@@ -1,0 +1,37 @@
+name: Solisa Backend CI
+
+on:
+  push:
+    paths:
+      - "solisa/backend/**"
+      - ".github/workflows/solisa-backend-ci.yml"
+  pull_request:
+    paths:
+      - "solisa/backend/**"
+      - ".github/workflows/solisa-backend-ci.yml"
+
+defaults:
+  run:
+    working-directory: solisa/backend
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Type check (mypy)
+        run: mypy app
+
+      - name: Tests (pytest)
+        run: pytest -q
